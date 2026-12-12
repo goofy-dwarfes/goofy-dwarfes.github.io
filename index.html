@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="avatar-512.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="goofy dwarfes · indie game studio">
-  <meta property="og:description" content="Triple-A ambition, forged by a small crew in a big cave.">
+  <meta property="og:description" content="Triple-A ambition, forged by five dwarfes in a big cave.">
   <meta property="og:image" content="https://goofy-dwarfes.github.io/social-preview.png">
   <meta property="og:url" content="https://goofy-dwarfes.github.io/">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,9 +33,11 @@
       --gold-hi: #ffe7a0;
       --gold-lo: #e89b12;
       --ginger: #f2802e;
+      --teal: #3dd6a3;
       --cream: #fff4e0;
       --text: #f3e9d8;
       --text-2: #b6a8c9;
+      --line: rgb(255 244 224 / .08);
 
       --font-display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
       --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
@@ -43,12 +45,13 @@
       --gutter: clamp(16px, 4vw, 40px);
       --max: 1200px;
       --radius: 18px;
+      --gap: clamp(20px, 2.5vw, 32px);
       --ease-out: cubic-bezier(.22, 1, .36, 1);
       --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; overflow-x: clip; }
     body {
       margin: 0;
       background: var(--cave-1);
@@ -70,11 +73,11 @@
     /* ---------- Buttons: one primary style, one secondary style, whole page ---------- */
     .btn {
       position: relative;
-      display: inline-flex; align-items: center; gap: .6rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
       min-height: 52px; padding: .8rem 1.5rem;
       font: 400 1.15rem/1 var(--font-display); letter-spacing: .01em;
       text-decoration: none; border-radius: 14px; user-select: none;
-      transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), background-color .2s;
+      transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), border-color .2s, color .2s;
     }
     .btn svg { width: 22px; height: 22px; flex: none; }
     .btn-primary {
@@ -85,22 +88,19 @@
     }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink), 0 16px 40px -6px rgb(255 200 61 / .7); }
     .btn-primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink), 0 6px 20px -6px rgb(255 200 61 / .5); }
-    .btn-ghost {
-      color: var(--cream);
-      border: 3px solid rgb(255 244 224 / .22);
-      background: rgb(20 13 39 / .45);
-    }
+    .btn-ghost { color: var(--cream); border: 3px solid rgb(255 244 224 / .22); background: rgb(20 13 39 / .45); }
     .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
     .btn-ghost:active { transform: translateY(2px); }
 
     /* ---------- Header ---------- */
     .top {
       position: absolute; inset: 0 0 auto; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
       padding: 18px var(--gutter);
     }
     .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font: 400 1.35rem/1 var(--font-display); color: var(--gold); }
     .brand img { width: 44px; height: 44px; }
+    .top nav { display: flex; align-items: center; gap: 4px; }
     .top-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 .9rem; text-decoration: none; color: var(--text-2); font-weight: 700; border-radius: 12px; transition: color .2s; }
     .top-link:hover { color: var(--gold); }
     .top-link svg { width: 22px; height: 22px; }
@@ -108,7 +108,7 @@
     /* ---------- Hero: a title screen at the bottom of a mine ---------- */
     .hero {
       position: relative; isolation: isolate;
-      min-height: max(640px, 94svh);
+      min-height: max(660px, 94svh);
       display: grid; place-items: center;
       padding: 96px var(--gutter) 120px;
       overflow: hidden;
@@ -118,46 +118,38 @@
         var(--cave-1);
     }
     .layer { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
-    .layer svg { position: absolute; width: 100%; height: auto; }
-    .layer-ceiling svg { top: -2px; }
-    .layer-far svg, .layer-near svg { bottom: -2px; }
+    .layer > svg, .layer > img { position: absolute; left: 0; width: 100%; height: auto; }
+    .layer-ceiling > * { top: -2px; }
+    .layer-far > *, .layer-near > * { bottom: -2px; }
     #embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; mix-blend-mode: screen; }
     .hero-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 2; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(8 4 16 / .75)); }
 
-    .hero-inner { position: relative; z-index: 5; display: grid; justify-items: center; text-align: center; }
+    .hero-inner { position: relative; z-index: 5; display: grid; justify-items: center; text-align: center; width: 100%; }
     .mascot {
-      width: clamp(190px, 30vw, 300px); aspect-ratio: 1;
+      width: clamp(180px, 26vw, 280px); aspect-ratio: 1;
       filter: drop-shadow(0 24px 40px rgb(0 0 0 / .5)) drop-shadow(0 0 60px rgb(255 170 60 / .25));
       animation: drop-in 1s var(--ease-spring) both .1s;
       cursor: pointer;
     }
     .mascot-bob { animation: bob 5s ease-in-out infinite 1.2s; transform-origin: 50% 90%; }
     .mascot.bonk .mascot-bob { animation: bonk .5s var(--ease-spring); }
-    .title {
-      margin: -.1em 0 0;
-      font: 400 clamp(3.6rem, 13vw, 10.5rem)/.95 var(--font-display);
-      letter-spacing: -.01em;
-      filter: drop-shadow(0 .06em 0 var(--cave-0)) drop-shadow(0 0 .35em rgb(255 190 70 / .28));
-    }
-    .title .w { display: inline-block; white-space: nowrap; }
-    .title .ch {
-      display: inline-block;
-      background: linear-gradient(180deg, #fff3c4 0%, var(--gold) 38%, var(--gold-lo) 62%, #ffd66b 78%, var(--gold-lo) 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      -webkit-text-stroke: .035em var(--ink);
-      paint-order: stroke fill;
-      animation: rise .9s var(--ease-spring) both;
-      animation-delay: calc(.45s + var(--i) * 45ms);
-    }
-    .title .ch:nth-child(odd) { translate: 0 -.035em; rotate: -2deg; }
-    .title .ch:nth-child(even) { translate: 0 .035em; rotate: 2deg; }
+
+    /* Title: real letter outlines from the brand font. Shadow, ink outline, then metal fill. */
+    .title { margin: -.4rem 0 0; width: min(100%, 1000px); line-height: 0; }
+    .title-svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 40px rgb(255 190 70 / .25)); }
+    .title-svg .sh { fill: var(--cave-0); stroke: var(--cave-0); stroke-width: 26; stroke-linejoin: round; transform: translate(6px, 14px); }
+    .title-svg .ol { fill: var(--ink); stroke: var(--ink); stroke-width: 16; stroke-linejoin: round; }
+    .title-svg .mt { fill: url(#title-metal); }
+    .title-svg .ch { transform-box: fill-box; transform-origin: 50% 100%; animation: rise .9s var(--ease-spring) both; animation-delay: calc(.45s + var(--i) * 45ms); }
+
     .lede {
-      max-width: 44ch; margin: 1.4rem auto 0;
+      max-width: 46ch; margin: 1.2rem auto 0;
       font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--text); text-wrap: pretty;
       animation: fade-up .8s var(--ease-out) both 1.2s;
     }
     .lede strong { color: var(--gold); font-weight: 700; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 2rem; animation: fade-up .8s var(--ease-out) both 1.35s; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 2rem; }
+    .hero .actions { animation: fade-up .8s var(--ease-out) both 1.35s; }
     .descend {
       position: absolute; z-index: 5; bottom: 22px; left: 50%; translate: -50% 0;
       display: grid; justify-items: center; gap: 4px; min-width: 48px; min-height: 48px;
@@ -167,68 +159,143 @@
     .descend svg { width: 22px; height: 22px; animation: nudge 2.2s ease-in-out infinite 2.6s; }
     .descend:hover { color: var(--gold); }
 
-    /* ---------- Sections ---------- */
-    section { position: relative; }
-    .way { padding: clamp(96px, 14vw, 180px) 0 clamp(64px, 10vw, 120px); background: linear-gradient(180deg, var(--cave-1), var(--cave-0)); }
-    .h2 { margin: 0; font: 400 clamp(2.6rem, 6vw, 4.75rem)/1 var(--font-display); letter-spacing: -.005em; color: var(--cream); text-wrap: balance; max-width: 18ch; }
-    .h2 em { font-style: normal; color: var(--gold); }
-    .intro { margin: 1.4rem 0 0; max-width: 52ch; font-size: 1.2rem; color: var(--text-2); text-wrap: pretty; }
-    .creed { list-style: none; margin: clamp(48px, 7vw, 88px) 0 0; padding: 0; display: grid; }
-    .creed li {
-      display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem 4rem; align-items: baseline;
-      padding: clamp(24px, 3.5vw, 40px) 0;
-      border-top: 2px solid rgb(255 244 224 / .08);
+    /* ---------- Marquee of studio mottos ---------- */
+    .marquee {
+      position: relative; z-index: 6; overflow: hidden;
+      background: var(--gold); color: var(--ink);
+      border-block: 4px solid var(--ink);
+      rotate: -1.2deg; margin: -26px -20px 0;
+      box-shadow: 0 14px 0 rgb(13 8 24 / .6);
     }
-    .creed li:last-child { border-bottom: 2px solid rgb(255 244 224 / .08); }
-    @media (min-width: 860px) { .creed li { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
-    .creed h3 { margin: 0; font: 400 clamp(1.9rem, 3.6vw, 3rem)/1.05 var(--font-display); color: var(--cream); transition: color .3s, translate .4s var(--ease-out); }
-    .creed p { margin: 0; font-size: 1.125rem; color: var(--text-2); max-width: 44ch; }
-    .creed li:hover h3 { color: var(--gold); translate: 8px 0; }
+    .marquee-track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee ul { display: flex; list-style: none; margin: 0; padding: 0; }
+    .marquee li { display: flex; align-items: center; gap: 28px; padding: 14px 0 14px 28px; font: 400 clamp(1.1rem, 1.8vw, 1.4rem)/1 var(--font-display); white-space: nowrap; }
+    .marquee li::after { content: ""; width: 14px; height: 14px; background: var(--ink); rotate: 45deg; border-radius: 2px; }
 
-    /* ---------- Now forging ---------- */
-    .forging { padding: clamp(24px, 4vw, 48px) 0 clamp(64px, 10vw, 120px); background: var(--cave-0); }
-    .forging-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(28px, 4vw, 44px); }
-    .forging-head p { margin: 0; max-width: 40ch; color: var(--text-2); font-size: 1.125rem; }
+    /* ---------- Shared section heading ---------- */
+    section { position: relative; }
+    .h2 { margin: 0; font: 400 clamp(2.6rem, 6vw, 4.75rem)/1 var(--font-display); color: var(--cream); text-wrap: balance; max-width: 18ch; }
+    .h2 em { font-style: normal; color: var(--gold); }
+    .intro { margin: 1.2rem 0 0; max-width: 52ch; font-size: 1.2rem; color: var(--text-2); text-wrap: pretty; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(32px, 5vw, 56px); }
+    .sec-head .intro { margin: 0; max-width: 42ch; font-size: 1.125rem; }
+
+    /* ---------- Games ---------- */
+    .games { padding: clamp(96px, 12vw, 160px) 0 clamp(72px, 10vw, 120px); background: linear-gradient(180deg, var(--cave-1), var(--cave-0)); }
     .stage {
       position: relative; overflow: hidden; isolation: isolate;
       border-radius: var(--radius);
-      aspect-ratio: 21 / 9; min-height: 420px;
+      aspect-ratio: 21 / 9; min-height: 440px;
       display: grid; place-items: center;
       background:
         radial-gradient(45% 60% at 50% 78%, rgb(255 140 40 / .45), transparent 70%),
         radial-gradient(90% 90% at 50% 100%, var(--cave-3), var(--cave-1) 60%, var(--cave-0));
       box-shadow: inset 0 0 0 2px rgb(255 244 224 / .06), 0 40px 80px -40px rgb(0 0 0 / .8);
     }
-    .stage::before, .stage::after { /* letterbox bars */
-      content: ""; position: absolute; left: 0; right: 0; height: 9%; background: #07040e; z-index: 3; pointer-events: none;
-    }
+    .stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; opacity: .9; }
+    .stage::before, .stage::after { content: ""; position: absolute; left: 0; right: 0; height: 9%; background: #07040e; z-index: 3; pointer-events: none; }
     .stage::before { top: 0; }
     .stage::after { bottom: 0; }
     #sparks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; mix-blend-mode: screen; }
     .stage-copy { position: absolute; z-index: 4; left: clamp(20px, 4vw, 48px); top: calc(9% + clamp(16px, 3vw, 32px)); max-width: 30ch; }
-    .stage-copy .codename { margin: 0; font: 400 clamp(1.6rem, 3.4vw, 2.6rem)/1 var(--font-display); color: var(--cream); }
-    .redact { display: inline-block; background: var(--cream); color: transparent; border-radius: 4px; padding: 0 .1em; user-select: none; transition: background-color .3s; }
+    .stage-copy .tag { margin: 0 0 .7rem; }
+    .stage-copy .codename { margin: 0; font: 400 clamp(1.6rem, 3.4vw, 2.6rem)/1.05 var(--font-display); color: var(--cream); }
+    .redact { display: inline-block; background: var(--cream); color: transparent; border-radius: 4px; padding: 0 .1em; user-select: none; }
     .stage-copy p { margin: .6rem 0 0; color: var(--text-2); }
-    .anvil {
-      position: relative; z-index: 4; margin-top: 4%;
-      width: clamp(200px, 26vw, 320px);
-      background: none; border: 0; padding: 0; cursor: pointer; border-radius: 24px;
-      -webkit-tap-highlight-color: transparent;
-    }
+    .stage-copy .tag-status { margin: 0 0 .7rem; color: var(--ink); }
+    .anvil { position: relative; z-index: 4; margin-top: 4%; width: clamp(200px, 26vw, 320px); background: none; border: 0; padding: 0; cursor: pointer; border-radius: 24px; -webkit-tap-highlight-color: transparent; }
     .anvil svg { width: 100%; height: auto; overflow: visible; }
     .anvil .hammer { transform-box: view-box; transform-origin: 350px 6px; rotate: 34deg; transition: rotate .35s var(--ease-out); }
     .anvil.strike .hammer { rotate: 0deg; transition: rotate .09s cubic-bezier(.6, 0, 1, .4); }
     .anvil.strike .anvil-body { animation: thud .3s var(--ease-out); }
-    .anvil .ingot { transition: fill .4s; }
     .anvil:hover .hammer { rotate: 40deg; }
-    .clang {
-      position: absolute; z-index: 5; left: 50%; top: 30%; translate: -50% -50%;
-      font: 400 clamp(1.6rem, 4vw, 2.8rem)/1 var(--font-display); color: var(--gold);
-      -webkit-text-stroke: .06em var(--ink); paint-order: stroke fill;
-      opacity: 0; pointer-events: none;
-    }
+    .clang { position: absolute; z-index: 5; left: 50%; top: 30%; translate: -50% -50%; font: 400 clamp(1.6rem, 4vw, 2.8rem)/1 var(--font-display); color: var(--gold); -webkit-text-stroke: .06em var(--ink); paint-order: stroke fill; opacity: 0; pointer-events: none; white-space: nowrap; }
     .clang.pop { animation: clang .7s var(--ease-spring); }
     .stage-hint { position: absolute; z-index: 4; bottom: calc(9% + 14px); left: 50%; translate: -50% 0; margin: 0; font-size: .95rem; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+
+    /* Game boxes: each project is a little game case */
+    .shelf { list-style: none; margin: var(--gap) 0 0; padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+    .game {
+      position: relative; display: grid; grid-template-rows: auto 1fr;
+      border-radius: var(--radius); overflow: hidden;
+      background: var(--cave-2);
+      box-shadow: inset 0 0 0 2px rgb(255 244 224 / .06);
+      transition: transform .45s var(--ease-spring), box-shadow .3s;
+    }
+    .game:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: inset 0 0 0 2px rgb(255 200 61 / .5), 0 30px 60px -30px rgb(0 0 0 / .9); }
+    .game:nth-child(2):hover { transform: translateY(-8px) rotate(1deg); }
+    .cover { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; }
+    .cover::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 60%, var(--glow), transparent 70%); opacity: .55; transition: opacity .3s; }
+    .game:hover .cover::before { opacity: .9; }
+    .cover img { position: relative; width: 62%; height: auto; filter: drop-shadow(0 18px 24px rgb(0 0 0 / .5)); transition: transform .5s var(--ease-spring); }
+    .game:hover .cover img { transform: scale(1.08) rotate(-4deg); }
+    .cover-a { background: linear-gradient(160deg, #3a2a66, #1c1236); --glow: rgb(255 200 61 / .7); }
+    .cover-b { background: linear-gradient(160deg, #4a2a2a, #1c1236); --glow: rgb(242 128 46 / .75); }
+    .cover-c { background: linear-gradient(160deg, #1f3a4a, #1c1236); --glow: rgb(61 214 163 / .6); }
+    .game-body { padding: 22px 24px 26px; display: grid; align-content: start; gap: .5rem; }
+    .game h3 { margin: 0; font: 400 1.9rem/1.05 var(--font-display); color: var(--cream); }
+    .game p { margin: 0; color: var(--text-2); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .6rem; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .85rem; font-weight: 700; color: var(--text-2); background: rgb(255 244 224 / .06); }
+    .tag-status { color: var(--ink); background: var(--gold); }
+    .tag-status.is-design { background: var(--ginger); }
+    .tag-status.is-concept { background: var(--teal); }
+    .tag-status.is-secret { background: var(--cream); }
+
+    /* ---------- Creed ---------- */
+    .way { padding: clamp(72px, 10vw, 140px) 0; background: var(--cave-0); }
+    .creed { list-style: none; margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; display: grid; }
+    .creed li {
+      display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: .4rem 24px; align-items: center;
+      padding: clamp(20px, 3vw, 32px) 0; border-top: 2px solid var(--line);
+    }
+    .creed li:last-child { border-bottom: 2px solid var(--line); }
+    .creed img { grid-row: span 2; width: 88px; height: 88px; transition: transform .5s var(--ease-spring); }
+    .creed li:hover img { transform: rotate(-10deg) scale(1.12); }
+    @media (min-width: 860px) {
+      .creed li { grid-template-columns: 120px minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 40px; }
+      .creed img { grid-row: auto; width: 120px; height: 120px; }
+    }
+    .creed h3 { margin: 0; font: 400 clamp(1.9rem, 3.6vw, 3rem)/1.05 var(--font-display); color: var(--cream); transition: color .3s; }
+    .creed p { margin: 0; font-size: 1.125rem; color: var(--text-2); max-width: 44ch; }
+    .creed li:hover h3 { color: var(--gold); }
+
+    /* ---------- Studio: character sheet + lore ---------- */
+    .studio { padding: clamp(72px, 10vw, 140px) 0; background: linear-gradient(180deg, var(--cave-0), var(--cave-1)); }
+    .studio-grid { display: grid; gap: clamp(40px, 6vw, 80px); align-items: start; }
+    @media (min-width: 960px) { .studio-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    .sheet {
+      position: relative; padding: clamp(24px, 3vw, 36px);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fff8ea, #f3e3c3);
+      color: var(--ink);
+      border: 4px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      rotate: -1deg;
+    }
+    .sheet-head { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 3px dashed rgb(26 20 38 / .25); }
+    .sheet-head img { width: 72px; height: 72px; flex: none; }
+    .sheet-head h3 { margin: 0; font: 400 2rem/1 var(--font-display); }
+    .sheet-head p { margin: .3rem 0 0; color: #5a4a6e; font-weight: 700; }
+    .sheet dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; margin: 18px 0; }
+    .sheet dt { color: #5a4a6e; }
+    .sheet dd { margin: 0; font-weight: 700; }
+    .stats { list-style: none; margin: 0; padding: 18px 0 0; border-top: 3px dashed rgb(26 20 38 / .25); display: grid; gap: 12px; }
+    .stat { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 2.5rem; gap: 12px; align-items: center; font-weight: 700; }
+    .stat output { text-align: right; font-family: var(--font-display); font-size: 1.15rem; }
+    .bar { height: 16px; border-radius: 999px; background: rgb(26 20 38 / .12); border: 3px solid var(--ink); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: calc(var(--v) / 20 * 100%); background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease-out) calc(var(--n) * 90ms); }
+    .bar.low i { background: linear-gradient(180deg, #ffb08a, var(--ginger)); }
+    .sheet.in .bar i, .reveal.in .bar i { transform: scaleX(1); }
+    @media (max-width: 480px) { .stat { grid-template-columns: 7.2rem minmax(0, 1fr) 2rem; font-size: .95rem; } }
+
+    .lore p { margin: 0 0 1rem; font-size: 1.15rem; color: var(--text); max-width: 52ch; }
+    .lore .h2 { margin-bottom: 1.4rem; }
+    .facts { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0; }
+    .facts li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-top: 2px solid var(--line); }
+    .facts b { font: 400 2rem/1 var(--font-display); color: var(--gold); text-align: right; font-variant-numeric: tabular-nums; }
+    .facts span { color: var(--text-2); }
 
     /* ---------- Final call ---------- */
     .call {
@@ -236,16 +303,17 @@
       text-align: center; overflow: hidden;
       background:
         radial-gradient(50% 60% at 50% 100%, rgb(255 170 60 / .22), transparent 70%),
-        linear-gradient(180deg, var(--cave-0), var(--cave-1));
+        linear-gradient(180deg, var(--cave-1), var(--cave-0));
     }
     .call .h2 { margin-inline: auto; max-width: 14ch; }
     .call .intro { margin-inline: auto; max-width: 46ch; }
-    .call .actions { animation: none; }
-    .call-mark { width: 120px; margin: 0 auto 1.6rem; transition: rotate .4s var(--ease-spring); }
-    .call-mark:hover { rotate: -8deg; }
+    .call-art { display: flex; justify-content: center; align-items: end; gap: clamp(8px, 3vw, 32px); margin-bottom: 1.6rem; }
+    .call-art img { width: clamp(72px, 10vw, 120px); height: auto; transition: transform .5s var(--ease-spring); }
+    .call-art img:nth-child(2) { width: clamp(100px, 13vw, 160px); }
+    .call-art img:hover { transform: translateY(-8px) rotate(-8deg); }
 
     /* ---------- Footer ---------- */
-    footer { background: var(--cave-0); border-top: 2px solid rgb(255 244 224 / .06); padding: 32px 0 40px; color: var(--text-2); font-size: .95rem; }
+    footer { background: var(--cave-0); border-top: 2px solid var(--line); padding: 32px 0 40px; color: var(--text-2); font-size: .95rem; }
     .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
     .foot nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
     .foot a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
@@ -256,27 +324,33 @@
     /* ---------- Reveal on scroll ---------- */
     .reveal { opacity: 0; translate: 0 28px; transition: opacity .9s var(--ease-out), translate .9s var(--ease-out); }
     .reveal.in { opacity: 1; translate: 0 0; }
+    .sheet.reveal { translate: 0 28px; }
 
     /* ---------- Keyframes ---------- */
     @keyframes drop-in { from { opacity: 0; transform: translateY(-120px) scale(.8) rotate(-8deg); } to { opacity: 1; transform: none; } }
     @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
     @keyframes bonk { 0% { transform: scale(1); } 30% { transform: scale(1.08, .9) rotate(-6deg); } 60% { transform: scale(.96, 1.05) rotate(4deg); } 100% { transform: none; } }
-    @keyframes rise { from { opacity: 0; transform: translateY(.5em) scale(.7); } to { opacity: 1; transform: none; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(40%) scale(.6); } to { opacity: 1; transform: none; } }
     @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
     @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
     @keyframes thud { 0% { transform: none; } 30% { transform: translateY(6px) scale(1.02, .97); } 100% { transform: none; } }
     @keyframes clang { 0% { opacity: 0; scale: .5; rotate: -10deg; } 30% { opacity: 1; scale: 1.15; rotate: 4deg; } 100% { opacity: 0; scale: 1; translate: -50% calc(-50% - 30px); } }
+    @keyframes slide { to { transform: translateX(-50%); } }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; translate: none; }
+      .bar i { transform: none; }
+    }
+    @media (max-width: 720px) {
+      .top .hide-sm { display: none; }
+      .top-link span { display: none; }
     }
     @media (max-width: 640px) {
-      .top-link span { display: none; }
-      .stage { aspect-ratio: auto; min-height: 520px; }
-      .anvil { margin-top: 36%; }
-      .actions .btn { width: 100%; justify-content: center; }
+      .stage { aspect-ratio: auto; min-height: 620px; }
+      .anvil { margin-top: 62%; }
+      .actions .btn { width: 100%; }
       .actions { width: 100%; max-width: 360px; }
       .call .actions { margin-inline: auto; }
     }
@@ -285,76 +359,73 @@
 <body>
   <header class="top">
     <a class="brand" href="./" aria-label="goofy dwarfes home"><img src="favicon.svg" alt="" width="44" height="44">goofy dwarfes</a>
-    <a class="top-link" href="https://github.com/goofy-dwarfes">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-      <span>GitHub</span>
-    </a>
+    <nav aria-label="Main">
+      <a class="top-link hide-sm" href="#games">Games</a>
+      <a class="top-link hide-sm" href="#studio">Studio</a>
+      <a class="top-link" href="https://github.com/goofy-dwarfes">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="title">
-      <div class="layer layer-ceiling" data-depth="-0.12" aria-hidden="true">
-        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" fill="#0d0818">
-          <path d="M0 0h1440v70c-30 4-44 40-62 120-14-70-30-110-58-112-30-2-40 30-54 60-12-40-34-64-70-60-34 4-50 46-62 90-10-50-30-84-66-84-32 0-46 24-58 50-14-30-34-46-66-42-30 4-48 40-60 100-12-56-28-96-60-100-34-4-52 22-66 54-14-36-34-56-70-54-30 2-46 26-58 56-10-32-28-52-60-50-36 2-52 44-64 110-12-58-30-100-64-104-30-4-48 18-62 48-14-30-34-48-64-46-32 2-50 30-62 74-12-46-30-74-60-74-28 0-44 22-56 48-12-28-30-44-58-42C42 66 22 96 0 160Z"/>
-        </svg>
-      </div>
-      <div class="layer layer-far" data-depth="0.08" aria-hidden="true">
-        <svg viewBox="0 0 1440 360" preserveAspectRatio="none" fill="#21163f">
-          <path d="M0 360V210l90-60 70 40 110-120 90 90 60-40 130 110 100-150 120 120 80-50 110 90 120-140 100 100 70-30 90 70 110-110 90 70v160Z"/>
-        </svg>
-      </div>
-      <div class="layer layer-near" data-depth="0.2" aria-hidden="true">
-        <svg viewBox="0 0 1440 260" preserveAspectRatio="none" fill="#140d27">
-          <path d="M0 260V150c60-20 120-70 190-60s110 60 180 56 120-80 210-76 130 70 220 70 140-60 220-58 120 56 200 50 140-50 220-36v164Z"/>
-        </svg>
-      </div>
+      <div class="layer layer-ceiling" data-depth="-0.12" aria-hidden="true"><img src="art/hero-ceiling.svg" alt="" decoding="async"></div><div class="layer layer-far" data-depth="0.08" aria-hidden="true"><img src="art/hero-far.svg" alt="" decoding="async"></div><div class="layer layer-near" data-depth="0.2" aria-hidden="true"><img src="art/hero-near.svg" alt="" decoding="async"></div>
       <canvas id="embers" aria-hidden="true"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="hero-inner">
         <div class="mascot" id="mascot" role="img" aria-label="The goofy dwarfes mascot: a dwarf with a dented horned helmet, a ginger beard and googly eyes">
-          <div class="mascot-bob">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><!-- horns --><path d="M150 178 C100 170 72 124 76 58 C98 100 132 124 176 132 Z" fill="#FFF4E0" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 104 C104 118 116 128 130 134" fill="none" stroke="#1A1426" stroke-width="6" stroke-linecap="round" opacity=".35"/><path d="M336 132 C392 116 440 152 446 236 C424 204 396 186 360 182 Z" fill="#FFF4E0" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><!-- bandage on the floppy horn --><g transform="rotate(38 402 168)"><rect x="378" y="156" width="50" height="24" rx="8" fill="#FFC9A3" stroke="#1A1426" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="396" cy="168" r="2.6" fill="#1A1426"/><circle cx="410" cy="168" r="2.6" fill="#1A1426"/></g><!-- ears --><circle cx="142" cy="262" r="24" fill="#FFC9A3" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="370" cy="262" r="24" fill="#FFC9A3" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><!-- face --><ellipse cx="256" cy="252" rx="114" ry="98" fill="#FFC9A3" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><!-- beard --><path d="M146 262 C132 318 138 370 168 404 Q172 444 214 436 Q232 474 270 462 Q308 474 318 430 Q356 432 352 392 C378 360 384 312 368 262 C340 300 300 312 256 312 C212 312 172 300 146 262 Z" fill="#F2802E" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 352 C198 380 206 402 220 420 M316 352 C314 380 306 402 292 420 M256 384 L256 440" fill="none" stroke="#C9581A" stroke-width="7" stroke-linecap="round"/><!-- mouth: big grin with one tooth --><path d="M214 334 Q256 392 298 334 Q256 350 214 334 Z" fill="#4A1630" stroke="#1A1426" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M240 368 Q256 352 272 368 Q256 380 240 368 Z" fill="#FF6F8E"/><rect x="246" y="340" width="18" height="16" rx="3" fill="#fff" stroke="#1A1426" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><!-- mustache --><path d="M256 304 C236 330 194 338 168 318 C154 306 164 288 178 298 C202 312 230 302 256 290 Z" fill="#C9581A" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M256 304 C276 330 318 338 344 318 C358 306 348 288 334 298 C310 312 282 302 256 290 Z" fill="#C9581A" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><!-- blush --><ellipse cx="184" cy="282" rx="18" ry="11" fill="#FF7A8A" opacity=".45"/><ellipse cx="330" cy="282" rx="18" ry="11" fill="#FF7A8A" opacity=".45"/><!-- googly eyes, looking two ways --><circle cx="210" cy="240" r="30" fill="#fff" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g id="pupilL"><circle cx="220" cy="248" r="13" fill="#1A1426"/><circle cx="224" cy="244" r="4" fill="#fff"/></g><circle cx="304" cy="236" r="23" fill="#fff" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g id="pupilR"><circle cx="296" cy="228" r="10" fill="#1A1426"/><circle cx="299" cy="225" r="3" fill="#fff"/></g><!-- nose --><ellipse cx="258" cy="278" rx="31" ry="27" fill="#F5876A" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="248" cy="268" rx="9" ry="6" fill="#fff" opacity=".55" transform="rotate(-25 248 268)"/><!-- helmet --><path d="M132 192 C130 70 382 70 380 192 Z" fill="#9AA8BC" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 160 C172 118 206 96 246 92" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".55"/><path d="M238 96 L256 58 L274 96 Z" fill="#FFC83D" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="118" y="176" width="276" height="38" rx="19" fill="#FFC83D" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="160" cy="195" r="5" fill="#E89B12"/><circle cx="208" cy="195" r="5" fill="#E89B12"/><circle cx="256" cy="195" r="5" fill="#E89B12"/><circle cx="304" cy="195" r="5" fill="#E89B12"/><circle cx="352" cy="195" r="5" fill="#E89B12"/></svg>
-          </div>
+          <div class="mascot-bob"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><!-- horns --><path d="M150 178 C100 170 72 124 76 58 C98 100 132 124 176 132 Z" fill="#FFF4E0" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 104 C104 118 116 128 130 134" fill="none" stroke="#1A1426" stroke-width="6" stroke-linecap="round" opacity=".35"/><path d="M336 132 C392 116 440 152 446 236 C424 204 396 186 360 182 Z" fill="#FFF4E0" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><!-- bandage on the floppy horn --><g transform="rotate(38 402 168)"><rect x="378" y="156" width="50" height="24" rx="8" fill="#FFC9A3" stroke="#1A1426" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="396" cy="168" r="2.6" fill="#1A1426"/><circle cx="410" cy="168" r="2.6" fill="#1A1426"/></g><!-- ears --><circle cx="142" cy="262" r="24" fill="#FFC9A3" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="370" cy="262" r="24" fill="#FFC9A3" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><!-- face --><ellipse cx="256" cy="252" rx="114" ry="98" fill="#FFC9A3" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><!-- beard --><path d="M146 262 C132 318 138 370 168 404 Q172 444 214 436 Q232 474 270 462 Q308 474 318 430 Q356 432 352 392 C378 360 384 312 368 262 C340 300 300 312 256 312 C212 312 172 300 146 262 Z" fill="#F2802E" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 352 C198 380 206 402 220 420 M316 352 C314 380 306 402 292 420 M256 384 L256 440" fill="none" stroke="#C9581A" stroke-width="7" stroke-linecap="round"/><!-- mouth: big grin with one tooth --><path d="M214 334 Q256 392 298 334 Q256 350 214 334 Z" fill="#4A1630" stroke="#1A1426" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M240 368 Q256 352 272 368 Q256 380 240 368 Z" fill="#FF6F8E"/><rect x="246" y="340" width="18" height="16" rx="3" fill="#fff" stroke="#1A1426" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><!-- mustache --><path d="M256 304 C236 330 194 338 168 318 C154 306 164 288 178 298 C202 312 230 302 256 290 Z" fill="#C9581A" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M256 304 C276 330 318 338 344 318 C358 306 348 288 334 298 C310 312 282 302 256 290 Z" fill="#C9581A" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><!-- blush --><ellipse cx="184" cy="282" rx="18" ry="11" fill="#FF7A8A" opacity=".45"/><ellipse cx="330" cy="282" rx="18" ry="11" fill="#FF7A8A" opacity=".45"/><!-- googly eyes, looking two ways --><circle cx="210" cy="240" r="30" fill="#fff" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g id="pupilL"><circle cx="220" cy="248" r="13" fill="#1A1426"/><circle cx="224" cy="244" r="4" fill="#fff"/></g><circle cx="304" cy="236" r="23" fill="#fff" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g id="pupilR"><circle cx="296" cy="228" r="10" fill="#1A1426"/><circle cx="299" cy="225" r="3" fill="#fff"/></g><!-- nose --><ellipse cx="258" cy="278" rx="31" ry="27" fill="#F5876A" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="248" cy="268" rx="9" ry="6" fill="#fff" opacity=".55" transform="rotate(-25 248 268)"/><!-- helmet --><path d="M132 192 C130 70 382 70 380 192 Z" fill="#9AA8BC" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 160 C172 118 206 96 246 92" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".55"/><path d="M238 96 L256 58 L274 96 Z" fill="#FFC83D" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="118" y="176" width="276" height="38" rx="19" fill="#FFC83D" stroke="#1A1426" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="160" cy="195" r="5" fill="#E89B12"/><circle cx="208" cy="195" r="5" fill="#E89B12"/><circle cx="256" cy="195" r="5" fill="#E89B12"/><circle cx="304" cy="195" r="5" fill="#E89B12"/><circle cx="352" cy="195" r="5" fill="#E89B12"/></svg></div>
         </div>
-        <h1 class="title" id="title" aria-label="goofy dwarfes"></h1>
+        <h1 class="title" id="title"><span class="sr-only">goofy dwarfes</span><svg class="title-svg" viewBox="0 0 1333 264" aria-hidden="true" focusable="false"><defs><linearGradient id="title-metal" gradientUnits="userSpaceOnUse" x1="0" y1="-152" x2="0" y2="44"><stop offset="0" stop-color="#fff3c4"/><stop offset=".22" stop-color="#ffd659"/><stop offset=".55" stop-color="#ffc83d"/><stop offset=".62" stop-color="#e89b12"/><stop offset=".8" stop-color="#ffcf4d"/><stop offset="1" stop-color="#d98a0c"/></linearGradient></defs><g class="ch" style="--i:0"><g transform="translate(24.0 190.0) rotate(-3 51.6 -70.0)"><path class="sh" d="M45.8 0Q26.4 0 15.8-12.5Q5.2-25 5.2-49.5Q5.2-74 19.1-87.9Q33-101.8 56.1-101.8Q79.2-101.8 94.2-91.6L94.2 8Q94.2 22.8 82.2 30.7Q70.2 38.6 51.4 38.6Q32.6 38.6 17.8 33.8Q15.8 29 15.8 25.2Q15.8 12.4 20 6.4Q33.4 12.2 48.6 12.2Q59.6 12.2 59.6 4.4L59.6-1.6Q51 0 45.8 0M55-69.2Q41.6-69.2 41.6-49Q41.6-36.4 46.8-32.6Q50.2-30 53.6-30Q57-30 59.6-30.6L59.6-68.6Q57.2-69.2 55-69.2"/><path class="ol" d="M45.8 0Q26.4 0 15.8-12.5Q5.2-25 5.2-49.5Q5.2-74 19.1-87.9Q33-101.8 56.1-101.8Q79.2-101.8 94.2-91.6L94.2 8Q94.2 22.8 82.2 30.7Q70.2 38.6 51.4 38.6Q32.6 38.6 17.8 33.8Q15.8 29 15.8 25.2Q15.8 12.4 20 6.4Q33.4 12.2 48.6 12.2Q59.6 12.2 59.6 4.4L59.6-1.6Q51 0 45.8 0M55-69.2Q41.6-69.2 41.6-49Q41.6-36.4 46.8-32.6Q50.2-30 53.6-30Q57-30 59.6-30.6L59.6-68.6Q57.2-69.2 55-69.2"/><path class="mt" d="M45.8 0Q26.4 0 15.8-12.5Q5.2-25 5.2-49.5Q5.2-74 19.1-87.9Q33-101.8 56.1-101.8Q79.2-101.8 94.2-91.6L94.2 8Q94.2 22.8 82.2 30.7Q70.2 38.6 51.4 38.6Q32.6 38.6 17.8 33.8Q15.8 29 15.8 25.2Q15.8 12.4 20 6.4Q33.4 12.2 48.6 12.2Q59.6 12.2 59.6 4.4L59.6-1.6Q51 0 45.8 0M55-69.2Q41.6-69.2 41.6-49Q41.6-36.4 46.8-32.6Q50.2-30 53.6-30Q57-30 59.6-30.6L59.6-68.6Q57.2-69.2 55-69.2"/></g></g><g class="ch" style="--i:1"><g transform="translate(131.2 202.0) rotate(3 51.3 -70.0)"><path class="sh" d="M17.7-11.8Q5.2-25.6 5.2-50Q5.2-74.4 17.7-88.2Q30.2-102 51.4-102Q72.6-102 85-88.2Q97.4-74.4 97.4-50Q97.4-25.6 85-11.8Q72.6 2 51.4 2Q30.2 2 17.7-11.8M51.5-68.6Q40.2-68.6 40.2-50.2Q40.2-31.8 51.5-31.8Q62.8-31.8 62.8-50.2Q62.8-68.6 51.5-68.6"/><path class="ol" d="M17.7-11.8Q5.2-25.6 5.2-50Q5.2-74.4 17.7-88.2Q30.2-102 51.4-102Q72.6-102 85-88.2Q97.4-74.4 97.4-50Q97.4-25.6 85-11.8Q72.6 2 51.4 2Q30.2 2 17.7-11.8M51.5-68.6Q40.2-68.6 40.2-50.2Q40.2-31.8 51.5-31.8Q62.8-31.8 62.8-50.2Q62.8-68.6 51.5-68.6"/><path class="mt" d="M17.7-11.8Q5.2-25.6 5.2-50Q5.2-74.4 17.7-88.2Q30.2-102 51.4-102Q72.6-102 85-88.2Q97.4-74.4 97.4-50Q97.4-25.6 85-11.8Q72.6 2 51.4 2Q30.2 2 17.7-11.8M51.5-68.6Q40.2-68.6 40.2-50.2Q40.2-31.8 51.5-31.8Q62.8-31.8 62.8-50.2Q62.8-68.6 51.5-68.6"/></g></g><g class="ch" style="--i:2"><g transform="translate(237.8 190.0) rotate(0 51.3 -70.0)"><path class="sh" d="M17.7-11.8Q5.2-25.6 5.2-50Q5.2-74.4 17.7-88.2Q30.2-102 51.4-102Q72.6-102 85-88.2Q97.4-74.4 97.4-50Q97.4-25.6 85-11.8Q72.6 2 51.4 2Q30.2 2 17.7-11.8M51.5-68.6Q40.2-68.6 40.2-50.2Q40.2-31.8 51.5-31.8Q62.8-31.8 62.8-50.2Q62.8-68.6 51.5-68.6"/><path class="ol" d="M17.7-11.8Q5.2-25.6 5.2-50Q5.2-74.4 17.7-88.2Q30.2-102 51.4-102Q72.6-102 85-88.2Q97.4-74.4 97.4-50Q97.4-25.6 85-11.8Q72.6 2 51.4 2Q30.2 2 17.7-11.8M51.5-68.6Q40.2-68.6 40.2-50.2Q40.2-31.8 51.5-31.8Q62.8-31.8 62.8-50.2Q62.8-68.6 51.5-68.6"/><path class="mt" d="M17.7-11.8Q5.2-25.6 5.2-50Q5.2-74.4 17.7-88.2Q30.2-102 51.4-102Q72.6-102 85-88.2Q97.4-74.4 97.4-50Q97.4-25.6 85-11.8Q72.6 2 51.4 2Q30.2 2 17.7-11.8M51.5-68.6Q40.2-68.6 40.2-50.2Q40.2-31.8 51.5-31.8Q62.8-31.8 62.8-50.2Q62.8-68.6 51.5-68.6"/></g></g><g class="ch" style="--i:3"><g transform="translate(344.4 202.0) rotate(-3 37.5 -70.0)"><path class="sh" d="M16.8-2.4L16.8-73.4L7-73.4Q4-73.4 4-86.7Q4-100 7-100L16.8-100L16.8-104.4Q16.8-125.6 25.7-133.7Q34.6-141.8 50.6-141.8Q66.6-141.8 78.8-136Q80.4-135.4 80.4-131.7Q80.4-128 77-119.8Q73.6-111.6 71.2-110.4Q64.4-114.6 57.2-114.6Q49.4-114.6 49.4-104.2L49.4-100L66-100Q69.6-100 69.6-87.2Q69.6-73.2 65-73.2L52.2-73.2L52.2-2.4Q52.2 0 34.5 0Q16.8 0 16.8-2.4"/><path class="ol" d="M16.8-2.4L16.8-73.4L7-73.4Q4-73.4 4-86.7Q4-100 7-100L16.8-100L16.8-104.4Q16.8-125.6 25.7-133.7Q34.6-141.8 50.6-141.8Q66.6-141.8 78.8-136Q80.4-135.4 80.4-131.7Q80.4-128 77-119.8Q73.6-111.6 71.2-110.4Q64.4-114.6 57.2-114.6Q49.4-114.6 49.4-104.2L49.4-100L66-100Q69.6-100 69.6-87.2Q69.6-73.2 65-73.2L52.2-73.2L52.2-2.4Q52.2 0 34.5 0Q16.8 0 16.8-2.4"/><path class="mt" d="M16.8-2.4L16.8-73.4L7-73.4Q4-73.4 4-86.7Q4-100 7-100L16.8-100L16.8-104.4Q16.8-125.6 25.7-133.7Q34.6-141.8 50.6-141.8Q66.6-141.8 78.8-136Q80.4-135.4 80.4-131.7Q80.4-128 77-119.8Q73.6-111.6 71.2-110.4Q64.4-114.6 57.2-114.6Q49.4-114.6 49.4-104.2L49.4-100L66-100Q69.6-100 69.6-87.2Q69.6-73.2 65-73.2L52.2-73.2L52.2-2.4Q52.2 0 34.5 0Q16.8 0 16.8-2.4"/></g></g><g class="ch" style="--i:4"><g transform="translate(423.4 190.0) rotate(3 53.7 -70.0)"><path class="sh" d="M36-8L2-99Q2-101.2 20.3-101.2Q38.6-101.2 39.2-99.2L53.6-52L67.4-99.6Q68.2-101.2 79.8-101.2Q106.4-101.2 105.2-98.6L58.2 35.2Q58 36.4 47.3 36.4Q36.6 36.4 27.4 35.7Q18.2 35 18.6 34"/><path class="ol" d="M36-8L2-99Q2-101.2 20.3-101.2Q38.6-101.2 39.2-99.2L53.6-52L67.4-99.6Q68.2-101.2 79.8-101.2Q106.4-101.2 105.2-98.6L58.2 35.2Q58 36.4 47.3 36.4Q36.6 36.4 27.4 35.7Q18.2 35 18.6 34"/><path class="mt" d="M36-8L2-99Q2-101.2 20.3-101.2Q38.6-101.2 39.2-99.2L53.6-52L67.4-99.6Q68.2-101.2 79.8-101.2Q106.4-101.2 105.2-98.6L58.2 35.2Q58 36.4 47.3 36.4Q36.6 36.4 27.4 35.7Q18.2 35 18.6 34"/></g></g><g class="ch" style="--i:5"><g transform="translate(576.4 190.0) rotate(-3 56.5 -70.0)"><path class="sh" d="M59.6-100.8L59.6-138.8Q59.6-141.8 75.4-141.8Q80.8-141.8 87.9-141.1Q95-140.4 95-139.2L95-33.8L102-33.8Q107-33.8 108.6-24.8Q109-22.2 109-17.7Q109-13.2 106.2-6.8Q102.2 2 93.4 2Q86.8 2 81.7-0.6Q76.6-3.2 74.8-6L73-8.6Q62 2 45.4 2Q28.8 2 17-11.8Q5.2-25.6 5.2-50.3Q5.2-75 17.6-88.5Q30-102 48.6-102Q54-102 59.6-100.8M53-70Q41.8-70 41.8-49.8Q41.8-39.6 45-35.1Q48.2-30.6 52.1-30.6Q56-30.6 59.6-34L59.6-68Q56.2-70 53-70"/><path class="ol" d="M59.6-100.8L59.6-138.8Q59.6-141.8 75.4-141.8Q80.8-141.8 87.9-141.1Q95-140.4 95-139.2L95-33.8L102-33.8Q107-33.8 108.6-24.8Q109-22.2 109-17.7Q109-13.2 106.2-6.8Q102.2 2 93.4 2Q86.8 2 81.7-0.6Q76.6-3.2 74.8-6L73-8.6Q62 2 45.4 2Q28.8 2 17-11.8Q5.2-25.6 5.2-50.3Q5.2-75 17.6-88.5Q30-102 48.6-102Q54-102 59.6-100.8M53-70Q41.8-70 41.8-49.8Q41.8-39.6 45-35.1Q48.2-30.6 52.1-30.6Q56-30.6 59.6-34L59.6-68Q56.2-70 53-70"/><path class="mt" d="M59.6-100.8L59.6-138.8Q59.6-141.8 75.4-141.8Q80.8-141.8 87.9-141.1Q95-140.4 95-139.2L95-33.8L102-33.8Q107-33.8 108.6-24.8Q109-22.2 109-17.7Q109-13.2 106.2-6.8Q102.2 2 93.4 2Q86.8 2 81.7-0.6Q76.6-3.2 74.8-6L73-8.6Q62 2 45.4 2Q28.8 2 17-11.8Q5.2-25.6 5.2-50.3Q5.2-75 17.6-88.5Q30-102 48.6-102Q54-102 59.6-100.8M53-70Q41.8-70 41.8-49.8Q41.8-39.6 45-35.1Q48.2-30.6 52.1-30.6Q56-30.6 59.6-34L59.6-68Q56.2-70 53-70"/></g></g><g class="ch" style="--i:6"><g transform="translate(693.4 202.0) rotate(3 75.2 -70.0)"><path class="sh" d="M105.6-33.6L112.8-99Q112.8-100.8 123.8-100.8Q148.6-100.8 148.2-99.2L128.6-2Q128 1.2 106.4 1.2Q84.8 1.2 84.2-2L76-46.8L65.8-2Q65.2 1 42.9 1Q20.6 1 20-2.6L2.2-100Q1.6-101.2 19.4-101.2Q37-101 37-100.4L46.2-32.8L62.8-99.6Q63.2-100.8 76-100.8Q88.8-100.8 89.2-99.6"/><path class="ol" d="M105.6-33.6L112.8-99Q112.8-100.8 123.8-100.8Q148.6-100.8 148.2-99.2L128.6-2Q128 1.2 106.4 1.2Q84.8 1.2 84.2-2L76-46.8L65.8-2Q65.2 1 42.9 1Q20.6 1 20-2.6L2.2-100Q1.6-101.2 19.4-101.2Q37-101 37-100.4L46.2-32.8L62.8-99.6Q63.2-100.8 76-100.8Q88.8-100.8 89.2-99.6"/><path class="mt" d="M105.6-33.6L112.8-99Q112.8-100.8 123.8-100.8Q148.6-100.8 148.2-99.2L128.6-2Q128 1.2 106.4 1.2Q84.8 1.2 84.2-2L76-46.8L65.8-2Q65.2 1 42.9 1Q20.6 1 20-2.6L2.2-100Q1.6-101.2 19.4-101.2Q37-101 37-100.4L46.2-32.8L62.8-99.6Q63.2-100.8 76-100.8Q88.8-100.8 89.2-99.6"/></g></g><g class="ch" style="--i:7"><g transform="translate(847.8 190.0) rotate(0 51.7 -70.0)"><path class="sh" d="M21.6-72.6Q16-82.6 16-88.9Q16-95.2 19.4-97Q30.8-102 50.7-102Q70.6-102 78.8-92.7Q87-83.4 87-65.2L87-33.6L93.8-33.6Q97.2-33.6 99.1-29.6Q101-25.6 101-18.6Q101-11.6 97.5-4.8Q94 2 88 2Q77.2 2 70.6-3.8Q67.6-6.2 66-9.6Q56.8 2 37.4 2Q22.8 2 12.8-8.4Q2.8-18.8 2.8-33Q2.8-65.6 41.8-65.6L52.8-65.6L52.8-67.6Q52.8-72.8 51.1-74.3Q49.4-75.8 43.2-75.8Q35.6-75.8 21.6-72.6M37.6-35.8Q37.6-31.4 40-29.1Q42.4-26.8 46.1-26.8Q49.8-26.8 52.8-29.8L52.8-45.2L47.2-45.2Q37.6-45.2 37.6-35.8"/><path class="ol" d="M21.6-72.6Q16-82.6 16-88.9Q16-95.2 19.4-97Q30.8-102 50.7-102Q70.6-102 78.8-92.7Q87-83.4 87-65.2L87-33.6L93.8-33.6Q97.2-33.6 99.1-29.6Q101-25.6 101-18.6Q101-11.6 97.5-4.8Q94 2 88 2Q77.2 2 70.6-3.8Q67.6-6.2 66-9.6Q56.8 2 37.4 2Q22.8 2 12.8-8.4Q2.8-18.8 2.8-33Q2.8-65.6 41.8-65.6L52.8-65.6L52.8-67.6Q52.8-72.8 51.1-74.3Q49.4-75.8 43.2-75.8Q35.6-75.8 21.6-72.6M37.6-35.8Q37.6-31.4 40-29.1Q42.4-26.8 46.1-26.8Q49.8-26.8 52.8-29.8L52.8-45.2L47.2-45.2Q37.6-45.2 37.6-35.8"/><path class="mt" d="M21.6-72.6Q16-82.6 16-88.9Q16-95.2 19.4-97Q30.8-102 50.7-102Q70.6-102 78.8-92.7Q87-83.4 87-65.2L87-33.6L93.8-33.6Q97.2-33.6 99.1-29.6Q101-25.6 101-18.6Q101-11.6 97.5-4.8Q94 2 88 2Q77.2 2 70.6-3.8Q67.6-6.2 66-9.6Q56.8 2 37.4 2Q22.8 2 12.8-8.4Q2.8-18.8 2.8-33Q2.8-65.6 41.8-65.6L52.8-65.6L52.8-67.6Q52.8-72.8 51.1-74.3Q49.4-75.8 43.2-75.8Q35.6-75.8 21.6-72.6M37.6-35.8Q37.6-31.4 40-29.1Q42.4-26.8 46.1-26.8Q49.8-26.8 52.8-29.8L52.8-45.2L47.2-45.2Q37.6-45.2 37.6-35.8"/></g></g><g class="ch" style="--i:8"><g transform="translate(955.2 202.0) rotate(-3 39.6 -70.0)"><path class="sh" d="M52.8-56L52.8-0.2Q52.8 1.2 34.6 1.2Q16.4 0.8 16.4-0.4L16.4-66.8L11-66.8Q7.8-66.8 5.9-70.7Q4-74.6 4-80.4Q4-102 16.8-102Q25.8-102 31.8-96.5Q37.8-91 37.8-84Q42-92.2 49.1-97.1Q56.2-102 63.6-102Q75.2-102 77.6-96Q78.2-94.4 78.2-91.3Q78.2-88.2 76.3-80.2Q74.4-72.2 72.4-68.6Q70.4-65 70-65Q69.6-65 66.3-66.5Q63-68 60.4-68Q52.8-68 52.8-56"/><path class="ol" d="M52.8-56L52.8-0.2Q52.8 1.2 34.6 1.2Q16.4 0.8 16.4-0.4L16.4-66.8L11-66.8Q7.8-66.8 5.9-70.7Q4-74.6 4-80.4Q4-102 16.8-102Q25.8-102 31.8-96.5Q37.8-91 37.8-84Q42-92.2 49.1-97.1Q56.2-102 63.6-102Q75.2-102 77.6-96Q78.2-94.4 78.2-91.3Q78.2-88.2 76.3-80.2Q74.4-72.2 72.4-68.6Q70.4-65 70-65Q69.6-65 66.3-66.5Q63-68 60.4-68Q52.8-68 52.8-56"/><path class="mt" d="M52.8-56L52.8-0.2Q52.8 1.2 34.6 1.2Q16.4 0.8 16.4-0.4L16.4-66.8L11-66.8Q7.8-66.8 5.9-70.7Q4-74.6 4-80.4Q4-102 16.8-102Q25.8-102 31.8-96.5Q37.8-91 37.8-84Q42-92.2 49.1-97.1Q56.2-102 63.6-102Q75.2-102 77.6-96Q78.2-94.4 78.2-91.3Q78.2-88.2 76.3-80.2Q74.4-72.2 72.4-68.6Q70.4-65 70-65Q69.6-65 66.3-66.5Q63-68 60.4-68Q52.8-68 52.8-56"/></g></g><g class="ch" style="--i:9"><g transform="translate(1038.4 190.0) rotate(3 37.5 -70.0)"><path class="sh" d="M16.8-2.4L16.8-73.4L7-73.4Q4-73.4 4-86.7Q4-100 7-100L16.8-100L16.8-104.4Q16.8-125.6 25.7-133.7Q34.6-141.8 50.6-141.8Q66.6-141.8 78.8-136Q80.4-135.4 80.4-131.7Q80.4-128 77-119.8Q73.6-111.6 71.2-110.4Q64.4-114.6 57.2-114.6Q49.4-114.6 49.4-104.2L49.4-100L66-100Q69.6-100 69.6-87.2Q69.6-73.2 65-73.2L52.2-73.2L52.2-2.4Q52.2 0 34.5 0Q16.8 0 16.8-2.4"/><path class="ol" d="M16.8-2.4L16.8-73.4L7-73.4Q4-73.4 4-86.7Q4-100 7-100L16.8-100L16.8-104.4Q16.8-125.6 25.7-133.7Q34.6-141.8 50.6-141.8Q66.6-141.8 78.8-136Q80.4-135.4 80.4-131.7Q80.4-128 77-119.8Q73.6-111.6 71.2-110.4Q64.4-114.6 57.2-114.6Q49.4-114.6 49.4-104.2L49.4-100L66-100Q69.6-100 69.6-87.2Q69.6-73.2 65-73.2L52.2-73.2L52.2-2.4Q52.2 0 34.5 0Q16.8 0 16.8-2.4"/><path class="mt" d="M16.8-2.4L16.8-73.4L7-73.4Q4-73.4 4-86.7Q4-100 7-100L16.8-100L16.8-104.4Q16.8-125.6 25.7-133.7Q34.6-141.8 50.6-141.8Q66.6-141.8 78.8-136Q80.4-135.4 80.4-131.7Q80.4-128 77-119.8Q73.6-111.6 71.2-110.4Q64.4-114.6 57.2-114.6Q49.4-114.6 49.4-104.2L49.4-100L66-100Q69.6-100 69.6-87.2Q69.6-73.2 65-73.2L52.2-73.2L52.2-2.4Q52.2 0 34.5 0Q16.8 0 16.8-2.4"/></g></g><g class="ch" style="--i:10"><g transform="translate(1117.4 202.0) rotate(0 48.6 -70.0)"><path class="sh" d="M84.6-5.4Q72 2 52.2 2Q32.4 2 18.8-11.5Q5.2-25 5.2-48.9Q5.2-72.8 18.3-87.4Q31.4-102 51.4-102Q71.4-102 82.3-91.8Q93.2-81.6 93.2-67Q93.2-34.6 56-34.6L42.2-34.6Q42.2-28.6 45.5-26.3Q48.8-24 55.2-24Q69.2-24 81.8-30.4Q82-30.6 83.6-27.6Q88.4-19 88.4-13.1Q88.4-7.2 84.6-5.4M59.6-63.2Q59.6-71.6 51.4-71.6Q47.6-71.6 44.9-69.3Q42.2-67 42.2-62.6L42.2-56.4L53-56.4Q59.6-56.4 59.6-63.2"/><path class="ol" d="M84.6-5.4Q72 2 52.2 2Q32.4 2 18.8-11.5Q5.2-25 5.2-48.9Q5.2-72.8 18.3-87.4Q31.4-102 51.4-102Q71.4-102 82.3-91.8Q93.2-81.6 93.2-67Q93.2-34.6 56-34.6L42.2-34.6Q42.2-28.6 45.5-26.3Q48.8-24 55.2-24Q69.2-24 81.8-30.4Q82-30.6 83.6-27.6Q88.4-19 88.4-13.1Q88.4-7.2 84.6-5.4M59.6-63.2Q59.6-71.6 51.4-71.6Q47.6-71.6 44.9-69.3Q42.2-67 42.2-62.6L42.2-56.4L53-56.4Q59.6-56.4 59.6-63.2"/><path class="mt" d="M84.6-5.4Q72 2 52.2 2Q32.4 2 18.8-11.5Q5.2-25 5.2-48.9Q5.2-72.8 18.3-87.4Q31.4-102 51.4-102Q71.4-102 82.3-91.8Q93.2-81.6 93.2-67Q93.2-34.6 56-34.6L42.2-34.6Q42.2-28.6 45.5-26.3Q48.8-24 55.2-24Q69.2-24 81.8-30.4Q82-30.6 83.6-27.6Q88.4-19 88.4-13.1Q88.4-7.2 84.6-5.4M59.6-63.2Q59.6-71.6 51.4-71.6Q47.6-71.6 44.9-69.3Q42.2-67 42.2-62.6L42.2-56.4L53-56.4Q59.6-56.4 59.6-63.2"/></g></g><g class="ch" style="--i:11"><g transform="translate(1218.6 190.0) rotate(-3 45.0 -70.0)"><path class="sh" d="M13.2-36Q29.4-26.2 38.8-26.2Q44.8-26.2 44.8-30.4Q44.8-33.4 34.4-38.2Q9.4-48.4 9.4-71.6Q9.4-86.4 20.2-94.2Q31-102 46.1-102Q61.2-102 71.7-98.8Q82.2-95.6 82.2-90.4Q82.2-86 77.9-78.8Q73.6-71.6 72-71Q63.4-75.8 53.4-75.8Q48-75.8 48-72Q48-69.6 50.1-67.9Q52.2-66.2 57.8-63.7Q63.4-61.2 67.1-59.2Q70.8-57.2 75.4-53.6Q85-46 85-33.8Q85-17.8 74.4-7.9Q63.8 2 42.4 2Q28.2 2 16.6-2.8Q5-7.6 5-16Q5-21.6 7.7-27.8Q10.4-34 13.2-36"/><path class="ol" d="M13.2-36Q29.4-26.2 38.8-26.2Q44.8-26.2 44.8-30.4Q44.8-33.4 34.4-38.2Q9.4-48.4 9.4-71.6Q9.4-86.4 20.2-94.2Q31-102 46.1-102Q61.2-102 71.7-98.8Q82.2-95.6 82.2-90.4Q82.2-86 77.9-78.8Q73.6-71.6 72-71Q63.4-75.8 53.4-75.8Q48-75.8 48-72Q48-69.6 50.1-67.9Q52.2-66.2 57.8-63.7Q63.4-61.2 67.1-59.2Q70.8-57.2 75.4-53.6Q85-46 85-33.8Q85-17.8 74.4-7.9Q63.8 2 42.4 2Q28.2 2 16.6-2.8Q5-7.6 5-16Q5-21.6 7.7-27.8Q10.4-34 13.2-36"/><path class="mt" d="M13.2-36Q29.4-26.2 38.8-26.2Q44.8-26.2 44.8-30.4Q44.8-33.4 34.4-38.2Q9.4-48.4 9.4-71.6Q9.4-86.4 20.2-94.2Q31-102 46.1-102Q61.2-102 71.7-98.8Q82.2-95.6 82.2-90.4Q82.2-86 77.9-78.8Q73.6-71.6 72-71Q63.4-75.8 53.4-75.8Q48-75.8 48-72Q48-69.6 50.1-67.9Q52.2-66.2 57.8-63.7Q63.4-61.2 67.1-59.2Q70.8-57.2 75.4-53.6Q85-46 85-33.8Q85-17.8 74.4-7.9Q63.8 2 42.4 2Q28.2 2 16.6-2.8Q5-7.6 5-16Q5-21.6 7.7-27.8Q10.4-34 13.2-36"/></g></g></svg></h1>
         <p class="lede">An indie studio with <strong>triple-A ambition</strong>. We forge big, bright, silly worlds and polish them until they shine.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/goofy-dwarfes">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-            Follow the forge
-          </a>
+          <a class="btn btn-primary" href="#games">See what we forge</a>
           <a class="btn btn-ghost" href="mailto:hello@forge.salmen.dev">Say hello</a>
         </div>
       </div>
-      <a class="descend" href="#way">Descend
+      <a class="descend" href="#games">Descend
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </a>
     </section>
 
-    <section class="way" id="way" aria-labelledby="way-title">
-      <div class="wrap">
-        <h2 class="h2 reveal" id="way-title">Triple-A craft, <em>the dwarf way.</em></h2>
-        <p class="intro reveal">Big studio standards with a small studio soul. We sweat game feel, art and sound like the giants do, and we never take ourselves too seriously.</p>
-        <ul class="creed">
-          <li class="reveal"><h3>Fun comes first.</h3><p>If it is not fun as grey boxes, no amount of shine will save it. We find the fun, then we forge around it.</p></li>
-          <li class="reveal"><h3>Polish is a feature.</h3><p>Every jump, hit and menu click gets the same care as the trailer shot. Players feel the difference even when they cannot name it.</p></li>
-          <li class="reveal"><h3>Goofy on purpose.</h3><p>Our worlds are silly. Our craft is not. We hit the joke and the frame rate.</p></li>
+    <div class="marquee" aria-label="Studio mottos">
+      <div class="marquee-track">
+        <ul>
+          <li>Hand-forged since 2026</li>
+          <li>No crunch, only crunchy snacks</li>
+          <li>Game feel over feature lists</li>
+          <li>Powered by ale and stubbornness</li>
+          <li>Bugs are temporary, beards are forever</li>
+          <li>Playtest, laugh, repeat</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Hand-forged since 2026</li>
+          <li>No crunch, only crunchy snacks</li>
+          <li>Game feel over feature lists</li>
+          <li>Powered by ale and stubbornness</li>
+          <li>Bugs are temporary, beards are forever</li>
+          <li>Playtest, laugh, repeat</li>
         </ul>
       </div>
-    </section>
+    </div>
 
-    <section class="forging" aria-labelledby="forging-title">
+    <section class="games" id="games" aria-labelledby="games-title">
       <div class="wrap">
-        <div class="forging-head reveal">
-          <h2 class="h2" id="forging-title">Now forging.</h2>
-          <p>Our first title is on the anvil. We show it when it is ready, and not one hammer strike sooner.</p>
+        <div class="sec-head reveal">
+          <h2 class="h2" id="games-title">On the <em>anvil.</em></h2>
+          <p class="intro">Four games in the forge right now. One is big. Three are very silly. All of them get the full triple-A polish treatment.</p>
         </div>
+
         <div class="stage reveal">
+          <img class="stage-bg" src="art/forge-stage.svg" alt="" loading="lazy">
           <canvas id="sparks" aria-hidden="true"></canvas>
           <div class="stage-copy">
+            <p class="tag tag-status is-secret">Flagship · Top secret</p>
             <p class="codename">Project <span class="redact" aria-label="classified">Classified</span></p>
-            <p>Genre, platforms and date: also classified.</p>
+            <p>Our big one. Genre, platforms and date: also classified. Hit the anvil if you want, it will not tell you anything.</p>
           </div>
           <button class="anvil" id="anvil" type="button" aria-label="Strike the anvil">
             <svg viewBox="0 0 420 300" aria-hidden="true">
@@ -366,7 +437,7 @@
                 <path d="M40 120h250c40 0 80-10 110-34-6 40-40 70-96 76l-30 4c-10 0-16 8-16 18v20c0 12 10 20 22 22l20 4v40H100v-40l20-4c12-2 22-10 22-22v-20c0-10-6-18-16-18H70c-18 0-30-14-30-30Z" fill="url(#iron)"/>
                 <path d="M60 128h220" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
                 <rect x="84" y="250" width="272" height="34" rx="10" fill="#3a2a66"/>
-                <rect class="ingot" x="150" y="96" width="100" height="26" rx="8" fill="url(#hot)"/>
+                <rect x="150" y="96" width="100" height="26" rx="8" fill="url(#hot)"/>
               </g>
               <g class="hammer" stroke="#1a1426" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
                 <path d="M350 6 L206 64" stroke="#1a1426" stroke-width="22"/>
@@ -379,12 +450,97 @@
           <span class="clang" id="clang" aria-hidden="true">Clang!</span>
           <p class="stage-hint">Tap the anvil. It helps. Probably.</p>
         </div>
+
+        <ul class="shelf">
+          <li class="game reveal">
+            <div class="cover cover-a"><img src="art/minecart-gold.svg" alt="" width="512" height="512" loading="lazy"></div>
+            <div class="game-body">
+              <h3>Cartastrophe</h3>
+              <p>Co-op minecart racing through mines that collapse right behind you. You build the track while you ride it.</p>
+              <div class="meta"><span class="tag tag-status">Playable prototype</span><span class="tag">Co-op racing</span><span class="tag">1-4 players</span></div>
+            </div>
+          </li>
+          <li class="game reveal">
+            <div class="cover cover-b"><img src="art/ale-mug.svg" alt="" width="512" height="512" loading="lazy"></div>
+            <div class="game-body">
+              <h3>Grudge &amp; Grog</h3>
+              <p>Run a tavern for dwarfes who never forget an insult. Pour ale, settle feuds and stop the bar fight before it starts.</p>
+              <div class="meta"><span class="tag tag-status is-design">In design</span><span class="tag">Tavern sim</span><span class="tag">Roguelite</span></div>
+            </div>
+          </li>
+          <li class="game reveal">
+            <div class="cover cover-c"><img src="art/treasure-chest.svg" alt="" width="512" height="512" loading="lazy"></div>
+            <div class="game-body">
+              <h3>Vault Goblins</h3>
+              <p>One player guards the treasure. Everyone else is a goblin. Friendships will not survive the first round.</p>
+              <div class="meta"><span class="tag tag-status is-concept">Concept</span><span class="tag">Party game</span><span class="tag">2-8 players</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="way" aria-labelledby="way-title">
+      <div class="wrap">
+        <h2 class="h2 reveal" id="way-title">Triple-A craft, <em>the dwarf way.</em></h2>
+        <p class="intro reveal">Big studio standards with a small studio soul. We sweat game feel, art and sound like the giants do, and we never take ourselves too seriously.</p>
+        <ul class="creed">
+          <li class="reveal"><img src="art/creed-fun.svg" alt="" width="120" height="120" loading="lazy"><h3>Fun comes first.</h3><p>If it is not fun as grey boxes, no amount of shine will save it. A prototype that is not fun by Friday goes back in the furnace.</p></li>
+          <li class="reveal"><img src="art/creed-polish.svg" alt="" width="120" height="120" loading="lazy"><h3>Polish is a feature.</h3><p>Every jump, hit and menu click gets the same care as the trailer shot. Players feel the difference even when they cannot name it.</p></li>
+          <li class="reveal"><img src="art/creed-goofy.svg" alt="" width="120" height="120" loading="lazy"><h3>Goofy on purpose.</h3><p>Our worlds are silly. Our craft is not. We land the joke and we hold the frame rate.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <div class="wrap studio-grid">
+        <div class="lore">
+          <h2 class="h2 reveal" id="studio-title">Five dwarfes, <em>one cave.</em></h2>
+          <p class="reveal">goofy dwarfes started in 2026 with five friends who kept arguing at 2 a.m. about how a jump should feel. One night we stopped arguing and started a studio. Now we argue professionally.</p>
+          <p class="reveal">We are programmers, artists and designers who grew up on the big games and want to make our own. We keep the team small and the standards high.</p>
+          <ul class="facts">
+            <li class="reveal"><b>14</b><span>rubber ducks on duty for debugging. One wears a helmet.</span></li>
+            <li class="reveal"><b>7</b><span>hammers broken in the name of game feel.</span></li>
+            <li class="reveal"><b>412</b><span>times someone said "just one more playtest".</span></li>
+            <li class="reveal"><b>3:1</b><span>coffee to commit ratio, on a calm day.</span></li>
+            <li class="reveal"><b>0</b><span>weeks of crunch. We plan to keep it that way.</span></li>
+          </ul>
+        </div>
+
+        <article class="sheet reveal" aria-labelledby="sheet-title">
+          <div class="sheet-head">
+            <img src="art/helmet.svg" alt="" width="72" height="72" loading="lazy">
+            <div>
+              <h3 id="sheet-title">Studio sheet</h3>
+              <p>goofy dwarfes · Level 1</p>
+            </div>
+          </div>
+          <dl>
+            <dt>Class</dt><dd>Indie forge</dd>
+            <dt>Alignment</dt><dd>Chaotic good</dd>
+            <dt>Party size</dt><dd>5 dwarfes</dd>
+            <dt>Home base</dt><dd>A cave with good Wi-Fi</dd>
+            <dt>Weakness</dt><dd>Shiny new ideas</dd>
+          </dl>
+          <ul class="stats">
+            <li class="stat"><span>Game feel</span><span class="bar" role="meter" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20" aria-label="Game feel"><i style="--v:20;--n:0"></i></span><output>20</output></li>
+            <li class="stat"><span>Polish</span><span class="bar" role="meter" aria-valuemin="0" aria-valuemax="20" aria-valuenow="19" aria-label="Polish"><i style="--v:19;--n:1"></i></span><output>19</output></li>
+            <li class="stat"><span>Beard power</span><span class="bar" role="meter" aria-valuemin="0" aria-valuemax="20" aria-valuenow="18" aria-label="Beard power"><i style="--v:18;--n:2"></i></span><output>18</output></li>
+            <li class="stat"><span>Bug resistance</span><span class="bar low" role="meter" aria-valuemin="0" aria-valuemax="20" aria-valuenow="7" aria-label="Bug resistance"><i style="--v:7;--n:3"></i></span><output>7</output></li>
+            <li class="stat"><span>Chill</span><span class="bar low" role="meter" aria-valuemin="0" aria-valuemax="20" aria-valuenow="4" aria-label="Chill"><i style="--v:4;--n:4"></i></span><output>4</output></li>
+            <li class="stat"><span>Meeting tolerance</span><span class="bar low" role="meter" aria-valuemin="0" aria-valuemax="20" aria-valuenow="2" aria-label="Meeting tolerance"><i style="--v:2;--n:5"></i></span><output>2</output></li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <section class="call" aria-labelledby="call-title">
       <div class="wrap">
-        <img class="call-mark reveal" src="favicon.svg" alt="" width="120" height="120">
+        <div class="call-art reveal" aria-hidden="true">
+          <img src="art/pickaxe.svg" alt="" width="512" height="512" loading="lazy">
+          <img src="favicon.svg" alt="" width="512" height="512" loading="lazy">
+          <img src="art/torch.svg" alt="" width="512" height="512" loading="lazy">
+        </div>
         <h2 class="h2 reveal" id="call-title">Grab a pickaxe.</h2>
         <p class="intro reveal">Follow us on GitHub to catch the first reveal, or write to us if you want to make games with us.</p>
         <div class="actions reveal">
@@ -399,6 +555,8 @@
     <div class="wrap foot">
       <a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32">goofy dwarfes</a>
       <nav aria-label="Footer">
+        <a href="#games">Games</a>
+        <a href="#studio">Studio</a>
         <a href="https://github.com/goofy-dwarfes">GitHub</a>
         <a href="mailto:hello@forge.salmen.dev">Email</a>
         <a href="https://github.com/goofy-dwarfes/.github/tree/main/brand">Brand kit</a>
@@ -411,13 +569,6 @@
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Title: one span per letter, so each letter can bounce in and wobble.
-    const title = document.getElementById("title");
-    let i = 0;
-    title.innerHTML = "goofy dwarfes".split(" ").map(word =>
-      `<span class="w" aria-hidden="true">${[...word].map(c => `<span class="ch" style="--i:${i++}">${c}</span>`).join("")}</span>`
-    ).join(" ");
-
     // Googly eyes: the big eye follows the pointer, the small one lags and drifts off target.
     const eyes = [
       { el: document.getElementById("pupilL"), cx: 210, cy: 240, max: 14, lag: .25, skew: 0 },
@@ -428,7 +579,7 @@
       const r = mascotSvg.getBoundingClientRect();
       for (const e of eyes) {
         const ex = r.left + (e.cx / 512) * r.width, ey = r.top + (e.cy / 512) * r.height;
-        let a = Math.atan2(py - ey, px - ex) + e.skew;
+        const a = Math.atan2(py - ey, px - ex) + e.skew;
         const d = Math.min(1, Math.hypot(px - ex, py - ey) / 220);
         e.tx = Math.cos(a) * e.max * d; e.ty = Math.sin(a) * e.max * d;
       }
@@ -441,7 +592,7 @@
       }
       requestAnimationFrame(eyeLoop);
     })();
-    // Idle wander for touch screens, where there is no pointer to follow.
+    // Idle wander on touch screens, where there is no pointer to follow.
     if (!matchMedia("(pointer: fine)").matches) {
       setInterval(() => { const r = mascotSvg.getBoundingClientRect(); aim(r.left + Math.random() * r.width * 2 - r.width / 2, r.top + Math.random() * r.height * 2 - r.height / 2); }, 1400);
     }
@@ -456,8 +607,7 @@
     if (!reduce) {
       addEventListener("scroll", () => {
         if (!heroVisible) return;
-        const y = scrollY;
-        for (const l of layers) l.style.transform = `translate3d(0, ${y * l.dataset.depth}px, 0)`;
+        for (const l of layers) l.style.transform = `translate3d(0, ${scrollY * l.dataset.depth}px, 0)`;
       }, { passive: true });
     }
 
@@ -465,9 +615,9 @@
     function particles(canvas, { ambient = 0 }) {
       const ctx = canvas.getContext("2d");
       const list = [];
-      let w = 0, h = 0, dpr = 1, running = false, visible = false;
+      let w = 0, h = 0, running = false, visible = false;
       function size() {
-        dpr = Math.min(devicePixelRatio || 1, 2);
+        const dpr = Math.min(devicePixelRatio || 1, 2);
         w = canvas.clientWidth; h = canvas.clientHeight;
         canvas.width = w * dpr; canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -479,8 +629,7 @@
       function burst(x, y, n) {
         for (let k = 0; k < n; k++) {
           const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.3, s = 3 + Math.random() * 9;
-          list.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 1 + Math.random() * 2.4, life: 0, max: 40 + Math.random() * 50,
-            hue: 30 + Math.random() * 25, grav: .32, spark: true });
+          list.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 1 + Math.random() * 2.4, life: 0, max: 40 + Math.random() * 50, hue: 30 + Math.random() * 25, grav: .32, spark: true });
         }
         start();
       }
@@ -492,8 +641,7 @@
         for (let k = list.length - 1; k >= 0; k--) {
           const p = list[k];
           p.life++;
-          if (p.spark) { p.vy += p.grav; p.vx *= .985; }
-          else { p.x += Math.sin((p.life + p.wob * 40) / 40) * .35; }
+          if (p.spark) { p.vy += p.grav; p.vx *= .985; } else { p.x += Math.sin((p.life + p.wob * 40) / 40) * .35; }
           p.x += p.vx; p.y += p.vy;
           const t = p.life / p.max;
           if (t >= 1 || p.y < -20 || p.y > h + 40) { list.splice(k, 1); continue; }
@@ -534,7 +682,7 @@
       setTimeout(() => anvil.classList.remove("strike"), 260);
     });
 
-    // Reveal sections as they scroll in.
+    // Reveal content as it scrolls in.
     const io = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }, { rootMargin: "0px 0px -10% 0px" });
