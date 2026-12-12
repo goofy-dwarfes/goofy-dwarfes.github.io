@@ -289,7 +289,7 @@
 </g>
 </g>
 </g>
-<ellipse cx="1178" cy="89" rx="87" ry="83" fill="url(#hero-near-light)"/>
+<ellipse cx="1110" cy="89" rx="87" ry="83" fill="url(#hero-near-light)"/>
 <ellipse cx="72" cy="100" rx="92" ry="99" fill="url(#hero-near-light)"/>
 <g opacity="0.76">
 <g transform="translate(48 120) rotate(-10) scale(1.05)">
@@ -433,7 +433,7 @@
 <path d="M-34 2L-18 -9L-4 -3L10 -8L21 -6L31 -13L38 2Z" fill="#2B1E4F"/>
 </g>
 </g>
-<g transform="translate(1292 107) rotate(153) scale(0.28)" opacity="0.62">
+<g transform="translate(1292 107) rotate(153) scale(0.265)" opacity="0.62">
 <path d="M-21 -48H21L25 376H-25Z" fill="#F2802E" stroke="#1A1426" stroke-width="10"/>
 <path d="M5 -42H16L20 372H-8Q10 190 5 -42" fill="#C9581A"/>
 <path d="M-10 73L-11 149" fill="none" stroke="#fff" stroke-width="6" opacity="0.62"/>
@@ -547,7 +547,7 @@
 <ellipse cx="103" cy="-236" rx="11" ry="9" fill="#FFE7A0"/>
 <path d="M-86 -292Q-47 -340 -11 -349" fill="none" stroke="#fff" stroke-width="25.8" opacity="0.62"/>
 </g>
-<g transform="translate(372 168) rotate(22) scale(0.128)">
+<g transform="translate(367 172) rotate(22) scale(0.128)">
 <path d="M-144 -226C-189 -131 180 -127 143 -225Z" fill="#FFC9A3" stroke="#1A1426" stroke-width="23"/>
 <path d="M-117 -196L-87 -176M-86 -207L-54 -175M119 -196L87 -176M86 -207L54 -175" fill="none" stroke="#C9581A" stroke-width="13.799999999999999" opacity="0.5"/>
 <path d="M-45 -206Q-31 -131 -70 -80C-132 24 99 23 71 -66Q34 -156 45 -206Z" fill="#FFF4E0" stroke="#1A1426" stroke-width="23"/>
@@ -564,7 +564,7 @@
 <ellipse cx="103" cy="-236" rx="11" ry="9" fill="#B19BFF"/>
 <path d="M-86 -292Q-47 -340 -11 -349" fill="none" stroke="#fff" stroke-width="19.78" opacity="0.62"/>
 </g>
-<g transform="translate(353 172) rotate(-16) scale(0.075)">
+<g transform="translate(345 177) rotate(-16) scale(0.075)">
 <path d="M-144 -226C-189 -131 180 -127 143 -225Z" fill="#FFC9A3" stroke="#1A1426" stroke-width="30"/>
 <path d="M-117 -196L-87 -176M-86 -207L-54 -175M119 -196L87 -176M86 -207L54 -175" fill="none" stroke="#C9581A" stroke-width="18" opacity="0.5"/>
 <path d="M-45 -206Q-31 -131 -70 -80C-132 24 99 23 71 -66Q34 -156 45 -206Z" fill="#FFF4E0" stroke="#1A1426" stroke-width="30"/>
